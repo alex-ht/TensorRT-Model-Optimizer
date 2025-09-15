@@ -14,7 +14,7 @@
 # limitations under the License.
 """ModelOpt plugin for trl's SFTTrainer."""
 
-from trl import SFTTrainer
+from trl import SFTTrainer, GRPOTrainer
 
 from .transformers_trainer import QATTrainer
 
@@ -25,3 +25,7 @@ class QATSFTTrainer(QATTrainer, SFTTrainer):
     See :class:`QATTrainer <modelopt.torch.quantization.plugins.transformers_trainer.QATTrainer>`
     for more details.
     """
+
+
+class QATGRPOTrainer(QATTrainer, GRPOTrainer):
+    """Quantization Aware GRPO Trainer combining ModelOpt QAT with GRPO algorithm."""
